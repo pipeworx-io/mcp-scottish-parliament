@@ -1,0 +1,56 @@
+[
+  {
+    "name": "scotparl_members",
+    "description": "List members of the Scottish Parliament (MSPs) by name, with current or latest party and whether currently sitting. Source: Scottish Parliament.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Part of a name, e.g. \"Swinney\"."
+        },
+        "current_only": {
+          "type": "boolean",
+          "description": "Only sitting members (default true)."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max members (default 30, max 150)."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "scotparl_bills",
+    "description": "List bills introduced in the Scottish Parliament by title text, with the SP Bill reference and sponsoring member. Source: Scottish Parliament.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Part of the bill title, e.g. \"housing\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max bills (default 25, max 100)."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "scotparl_constituencies",
+    "description": "List Scottish Parliament constituencies (and their codes) valid at a date, or all of them. Source: Scottish Parliament.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "valid_on": {
+          "type": "string",
+          "description": "Date YYYY-MM-DD; only constituencies in force then. Default today."
+        }
+      },
+      "required": []
+    }
+  }
+]
